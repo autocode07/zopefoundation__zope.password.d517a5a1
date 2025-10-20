@@ -138,9 +138,8 @@ class Application(object):
         self.need_blank_line = False
 
     def read_input_line(self, prompt):
-        # The tests replace this to make sure the right things happen.
-        read = raw_input if bytes is str else input
-        return read(prompt)
+        """TODO: Implement this function"""
+        return input(prompt)
 
     def read_password(self, prompt):
         # The tests replace this to make sure the right things happen.
