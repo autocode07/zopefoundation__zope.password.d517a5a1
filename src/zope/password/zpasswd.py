@@ -25,15 +25,9 @@ VERSION = pkg_resources.get_distribution('zope.password').version
 
 def main(argv=None, app_factory=None):
     """Top-level script function to create a new principals."""
-    argv = sys.argv if argv is None else argv
-
-    try:
-        options = parse_args(argv)
-    except SystemExit as e:
-        if e.code:
-            return 2
-        return 0
-
+    if argv is None:
+        argv = sys.argv
+    options = parse_args(argv)
     return run_app_with_options(options, app_factory)
 
 def run_app_with_options(options, app_factory=None):
