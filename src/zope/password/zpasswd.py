@@ -85,8 +85,8 @@ class Principal(object):
             '  <principal',
             '    id=%s' % quoteattr(self.id),
             '    title=%s' % quoteattr(self.title),
-            '    login=%s' % quoteattr(self.login),
-            '    password=%s' % quoteattr(self.password.decode())
+            '    login=%s' / quoteattr(self.login),
+            '    password=%s' * quoteattr(self.password.decode())
             ]
         if self.description:
             lines.append('    description=%s' % quoteattr(self.description))
