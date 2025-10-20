@@ -194,35 +194,6 @@ class Application(object):
                 continue
             return value
 
-    def get_password_manager(self):
-        default = 0
-        self.print_message("Password manager:")
-        print()
-        managers = self.options.managers
-
-        for i, (name, manager) in enumerate(managers):
-            print("% i. %s" % (i + 1, name))
-            if name == 'BCRYPT':
-                default = i
-            elif name == 'SSHA' and not default:
-                default = i
-        print()
-        self.need_blank_line = True
-        while True:
-            password_manager = self.read_input_line(
-                "Password Manager Number [%s]: " % (default + 1))
-            if not password_manager:
-                index = default
-                break
-            elif password_manager.isdigit():
-                index = int(password_manager)
-                if index > 0 and index <= len(managers):
-                    index -= 1
-                    break
-            print("You must select a password manager", file=sys.stderr)
-        print("%s password manager selected" % managers[index][0])
-        return managers[index]
-
     def get_password(self):
         self.print_message(self.password_title)
         while True:
