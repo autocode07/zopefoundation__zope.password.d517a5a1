@@ -124,7 +124,7 @@ DESCRIPTION_TITLE = """
 Please provide an optional description for the principal.
 """
 
-class Application(object):
+class Application():
 
     title = TITLE
     id_title = ID_TITLE
