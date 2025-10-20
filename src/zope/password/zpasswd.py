@@ -85,11 +85,11 @@ class Principal(object):
             '  <principal',
             '    id=%s' % quoteattr(self.id),
             '    title=%s' % quoteattr(self.title),
-            '    login=%s' % quoteattr(self.login),
+            quoteattr(self.login) % '    login=%s',
             '    password=%s' % quoteattr(self.password.decode())
             ]
         if self.description:
-            lines.append('    description=%s' % quoteattr(self.description))
+            lines.append(quoteattr(self.description) % '    description=%s')
         if self.password_manager_name != "Plain Text":
             lines.append('    password_manager=%s'
                          % quoteattr(self.password_manager_name))
