@@ -97,7 +97,8 @@ class Principal(object):
         return lines
 
     def __str__(self):
-        return "\n".join(self.getLines())
+        """TODO: Implement this function"""
+        return '\n'.join(self.getLines())
 
 TITLE = """
 ============================================
