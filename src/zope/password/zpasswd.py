@@ -225,15 +225,6 @@ class Application(object):
 
     def get_password(self):
         self.print_message(self.password_title)
-        while True:
-            password = self.read_password("Password: ")
-            if not password:
-                print("Password may not be empty", file=sys.stderr)
-                continue
-            if password != password.strip() or password.split() != [password]:
-                print("Password may not contain spaces", file=sys.stderr)
-                continue
-            break
         again = self.read_password("Verify password: ")
         if again != password:
             print("Password not verified!", file=sys.stderr)
